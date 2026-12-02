@@ -91,10 +91,7 @@ $SCRIPTDIR/setupscripts/linux64 \
 ninja
 ninja deb
 mv virtualgl_[0-9]*_amd64.deb $OUTDIR/files/
-if [ -f $SCRIPTDIR/gpgsign ]; then
-	. $SCRIPTDIR/gpgsign
-	expect $SCRIPTDIR/debsign "$GPG_KEY_PASS" "$GPG_KEY_ID" $OUTDIR/files/virtualgl_[0-9]*_amd64.deb
-fi
+$SCRIPTDIR/gpgsignfile $OUTDIR/files/virtualgl_[0-9]*_amd64.deb
 popd
 
 pushd linux
@@ -106,10 +103,8 @@ ninja
 ninja deb
 mv virtualgl_[0-9]*_i386.deb $OUTDIR/files/
 mv virtualgl32_[0-9]*_amd64.deb $OUTDIR/files/
-if [ -f $SCRIPTDIR/gpgsign ]; then
-	expect $SCRIPTDIR/debsign "$GPG_KEY_PASS" "$GPG_KEY_ID" $OUTDIR/files/virtualgl_[0-9]*_i386.deb
-	expect $SCRIPTDIR/debsign "$GPG_KEY_PASS" "$GPG_KEY_ID" $OUTDIR/files/virtualgl32_[0-9]*_amd64.deb
-fi
+$SCRIPTDIR/gpgsignfile $OUTDIR/files/virtualgl_[0-9]*_i386.deb
+$SCRIPTDIR/gpgsignfile $OUTDIR/files/virtualgl32_[0-9]*_amd64.deb
 popd
 
 echo Creating AArch64 binary RPM and DEB ...
@@ -130,9 +125,7 @@ if [ -f $SCRIPTDIR/gpgsign ]; then
 fi
 ninja deb
 mv virtualgl_[0-9]*_arm64.deb $OUTDIR/files/
-if [ -f $SCRIPTDIR/gpgsign ]; then
-	expect $SCRIPTDIR/debsign "$GPG_KEY_PASS" "$GPG_KEY_ID" $OUTDIR/files/virtualgl_[0-9]*_arm64.deb
-fi
+$SCRIPTDIR/gpgsignfile $OUTDIR/files/virtualgl_[0-9]*_arm64.deb
 popd
 
 popd
